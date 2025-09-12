@@ -1,0 +1,8 @@
+:root {
+  --background: hsl(248, 250%, 252%);
+  --foreground: hsl(215, 28%, 17%);
+  --primary: hsl(213, 94%, 68%);
+  --secondary: hsl(220, 14%, 96%);
+  --accent: hsl(210, 10%, 60%);
+  --border: hsl(220, 13%, 91%);
+}
