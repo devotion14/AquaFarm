@@ -6,36 +6,37 @@ import { AddFarm } from "./pages/AddFarm";
 import { Analytics } from "./pages/Analytics";
 import { Profile } from "./pages/Profile";
 import { Toaster } from "react-hot-toast";
-import { SidebarProvider } from "./components/SidebarProvider"; // ✅ Import your provider
+import { SidebarProvider } from "./components/SidebarProvider";
+import { FarmProvider } from "./context/FarmContext"; // ✅ import FarmProvider
 
 function App() {
   return (
-    <Router>
-      {/* Global toast container */}
-      <Toaster
-        position="top-right"
-        reverseOrder={false}
-        toastOptions={{
-          duration: 3000,
-          style: {
-            fontSize: "14px",
-          },
-        }}
-      />
+    <FarmProvider>
+      <Router>
+        {/* Global toast container */}
+        <Toaster
+          position="top-right"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 3000,
+            style: { fontSize: "14px" },
+          }}
+        />
 
-      {/* ✅ Wrap Layout + Routes with SidebarProvider */}
-      <SidebarProvider>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/farms" element={<FarmList />} />
-            <Route path="/farms/add" element={<AddFarm />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/analytics" element={<Analytics />} />
-          </Routes>
-        </Layout>
-      </SidebarProvider>
-    </Router>
+        {/* Wrap Layout + Routes with SidebarProvider */}
+        <SidebarProvider>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/farms" element={<FarmList />} />
+              <Route path="/farms/add" element={<AddFarm />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/analytics" element={<Analytics />} />
+            </Routes>
+          </Layout>
+        </SidebarProvider>
+      </Router>
+    </FarmProvider>
   );
 }
 

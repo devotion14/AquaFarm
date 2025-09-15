@@ -1,39 +1,16 @@
-import {
-  Search,
-  MoreVertical,
-  Edit,
-  Trash2,
-  BarChart3,
-} from "lucide-react";
-import { useState } from "react";
-
-const farms = [
-  {
-    id: 1,
-    name: "Rufiji Fish Farm",
-    location: "Rufiji, Tanzania",
-    cages: 12,
-    fishType: "Tilapia",
-    stock: 800,
-    harvested: "200 kg",
-    status: "active",
-    lastUpdate: "2 hours ago",
-  },
-  {
-    id: 2,
-    name: "Lake Victoria Farm",
-    location: "Mwanza, Tanzania",
-    cages: 20,
-    fishType: "Nile Perch",
-    stock: 1650,
-    harvested: "400 kg",
-    status: "maintenance",
-    lastUpdate: "1 day ago",
-  },
-];
+import { useState, useContext } from "react";
+import { Search, MoreVertical, Edit, Trash2, BarChart3 } from "lucide-react";
+import { FarmContext } from "../context/FarmContext";
 
 export const FarmList = () => {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(""); // ✅ always runs
+  const farmContext = useContext(FarmContext);
+
+  if (!farmContext) {
+    return <p>Loading...</p>; // ✅ safe, hooks were already called
+  }
+
+  const { farms } = farmContext;
 
   const filteredFarms = farms.filter(
     (farm) =>
@@ -47,7 +24,10 @@ export const FarmList = () => {
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-semibold text-blue-900">Farm List</h1>
-        <button className="px-4 py-2 bg-blue-600 text-white rounded shadow hover:bg-blue-700 transition">
+        <button
+          onClick={() => (window.location.href = "/farms/add")}
+          className="px-4 py-2 bg-blue-600 text-white rounded shadow hover:bg-blue-700 transition"
+        >
           Add New Farm
         </button>
       </div>
@@ -118,6 +98,11 @@ export const FarmList = () => {
                 <div className="col-span-2 text-xs text-gray-400 mt-2">
                   Last update: {farm.lastUpdate}
                 </div>
+                {farm.licenseNumber && (
+                  <div className="col-span-2 text-xs text-gray-500 mt-2">
+                    License: {farm.licenseNumber}
+                  </div>
+                )}
               </div>
 
               {/* Action Buttons */}

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ArrowLeft, Fish } from "lucide-react";
-import { toast } from "react-hot-toast"; // ✅ import toast
+import { Fish } from "lucide-react";
+import { toast } from "react-hot-toast";
+import { useFarms } from "../context/useFarms"; // ✅ import context
 
 type FarmForm = {
   name: string;
@@ -36,6 +37,7 @@ type TextAreaFieldProps = {
 };
 
 export const AddFarm = () => {
+  const { addFarm } = useFarms(); // ✅ use context
   const [form, setForm] = useState<FarmForm>({
     name: "",
     location: "",
@@ -52,30 +54,41 @@ export const AddFarm = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Validate the form
+  // Validate form
   const validateForm = (): boolean => {
     if (!form.name || !form.location || !form.cages || !form.fishType) {
-      toast.error("Please fill in all required fields."); // ✅ show error toast
+      toast.error("Please fill in all required fields.");
       return false;
     }
-    if (form.cages && Number(form.cages) <= 0) {
+    if (Number(form.cages) <= 0) {
       toast.error("Number of cages must be greater than 0.");
       return false;
     }
-    if (form.stock && Number(form.stock) < 0) {
+    if (Number(form.stock) < 0) {
       toast.error("Stock cannot be negative.");
       return false;
     }
     return true;
   };
 
-  // Handle form submission
+  // Handle submit
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
-    console.log("Creating farm:", form);
-    toast.success("Farm created successfully!"); // ✅ show success toast
+    addFarm({
+      name: form.name,
+      location: form.location,
+      cages: Number(form.cages),
+      fishType: form.fishType,
+      stock: Number(form.stock),
+      harvested: "0 kg", // default
+      status: "active", // default
+      lastUpdate: "Just now",
+  
+    });
+
+    toast.success("Farm created successfully!");
 
     // Reset form
     setForm({
@@ -88,6 +101,7 @@ export const AddFarm = () => {
     });
   };
 
+  // Reset form
   const handleCancel = () => {
     setForm({
       name: "",
@@ -100,20 +114,16 @@ export const AddFarm = () => {
   };
 
   return (
-    <div>
-      <button className="flex items-center gap-2 text-accent mb-4">
-        <ArrowLeft className="w-4 h-4" /> Back
-      </button>
-
-      <h1 className="text-2xl font-semibold mb-4">Add New Farm</h1>
+    <div className="p-6">
+      <h1 className="text-2xl font-semibold mb-6 text-blue-700">Add New Farm</h1>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white shadow-card p-6 rounded max-w-xl"
+        className="bg-white shadow-lg p-8 rounded-xl max-w-xl border border-gray-200"
       >
         <div className="flex items-center gap-2 mb-6">
-          <Fish className="text-primary" />
-          <h2 className="text-lg font-bold">Farm Details</h2>
+          <Fish className="text-blue-600" />
+          <h2 className="text-lg font-bold text-gray-700">Farm Details</h2>
         </div>
 
         <div className="grid gap-4">
@@ -161,20 +171,21 @@ export const AddFarm = () => {
           />
         </div>
 
-        <div className="mt-6 flex gap-4">
+        <div className="mt-8 flex gap-4 justify-end">
           <button
             type="button"
             onClick={handleCancel}
-            className="px-4 py-2 bg-secondary text-foreground border border-border rounded hover:bg-gray-100"
+            className="px-4 py-2 bg-gray-200 text-gray-700 border border-gray-300 rounded hover:bg-gray-300"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-4 py-2 bg-primary text-white rounded shadow-ocean hover:opacity-90"
+            className="px-4 py-2 bg-blue-600 text-white rounded shadow hover:bg-blue-700"
           >
             Create Farm
           </button>
+          
         </div>
       </form>
     </div>
@@ -184,14 +195,14 @@ export const AddFarm = () => {
 /* Reusable Input Field */
 const InputField = ({ label, name, value, onChange, required = false, type = "text" }: InputFieldProps) => (
   <div>
-    <label className="block text-sm font-medium mb-1">{label}</label>
+    <label className="block text-sm font-medium mb-1 text-gray-700">{label}</label>
     <input
       type={type}
       name={name}
       value={value}
       onChange={onChange}
       required={required}
-      className="w-full px-4 py-2 border rounded border-border"
+      className="w-full px-4 py-2 border rounded border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
     />
   </div>
 );
@@ -199,13 +210,13 @@ const InputField = ({ label, name, value, onChange, required = false, type = "te
 /* Reusable Select Field */
 const SelectField = ({ label, name, value, onChange, options }: SelectFieldProps) => (
   <div>
-    <label className="block text-sm font-medium mb-1">{label}</label>
+    <label className="block text-sm font-medium mb-1 text-gray-700">{label}</label>
     <select
       name={name}
       value={value}
       onChange={onChange}
       required
-      className="w-full px-4 py-2 border rounded border-border"
+      className="w-full px-4 py-2 border rounded border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
     >
       <option value="">Select fish type</option>
       {options.map((opt) => (
@@ -218,13 +229,13 @@ const SelectField = ({ label, name, value, onChange, options }: SelectFieldProps
 /* Reusable Text Area */
 const TextAreaField = ({ label, name, value, onChange }: TextAreaFieldProps) => (
   <div>
-    <label className="block text-sm font-medium mb-1">{label}</label>
+    <label className="block text-sm font-medium mb-1 text-gray-700">{label}</label>
     <textarea
       name={name}
       value={value}
       onChange={onChange}
       rows={3}
-      className="w-full px-4 py-2 border rounded border-border"
+      className="w-full px-4 py-2 border rounded border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
     ></textarea>
   </div>
 );

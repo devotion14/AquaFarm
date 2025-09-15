@@ -22,15 +22,15 @@ export const Sidebar = () => {
 
   return (
     <aside
-      className={`bg-white border-r border-border shadow-card transition-all duration-300
+      className={`bg-blue-600 text-white border-r border-blue-700 shadow-lg transition-all duration-300
         ${collapsed ? "w-16" : "w-60"} fixed md:static h-full z-50`}
     >
       {/* Top section with toggle button */}
       <div className="flex items-center justify-between p-4">
         {!collapsed && (
-          <h1 className="text-lg font-bold text-primary">AquaFarm</h1>
+          <h1 className="text-lg font-bold text-white">AquaFarm</h1>
         )}
-        <button onClick={toggle} className="text-accent md:hidden">
+        <button onClick={toggle} className="text-white md:hidden">
           <Menu className="w-5 h-5" />
         </button>
       </div>
@@ -42,12 +42,12 @@ export const Sidebar = () => {
             key={name}
             to={href}
             className={({ isActive }) =>
-              `flex items-center gap-3 p-2 rounded hover:bg-secondary transition ${
-                isActive ? "bg-secondary font-semibold" : ""
+              `flex items-center gap-3 p-2 rounded hover:bg-blue-700 transition ${
+                isActive ? "bg-blue-800 font-semibold" : ""
               }`
             }
           >
-            <Icon className="w-5 h-5 text-primary" />
+            <Icon className="w-5 h-5 text-white" />
             {!collapsed && <span>{name}</span>}
           </NavLink>
         ))}

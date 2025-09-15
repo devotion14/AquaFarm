@@ -5,7 +5,7 @@ export const Header = () => {
   const { toggle } = useSidebar();
 
   return (
-    <header className="flex items-center justify-between px-6 py-4 bg-white border-b border-border shadow-sm">
+    <header className="flex items-left justify-between px-6 py-2 bg-white border-b border-border shadow-sm">
       {/* Hamburger for mobile */}
       <button
         onClick={toggle}
