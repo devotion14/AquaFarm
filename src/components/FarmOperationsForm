@@ -1,0 +1,87 @@
+import { useState } from "react";
+import type { FarmOperation } from "../context/types";
+
+type FarmOperationsFormProps = {
+  onSubmit: (operation: FarmOperation) => void;
+  onCancel: () => void;
+};
+
+export const FarmOperationsForm = ({ onSubmit, onCancel }: FarmOperationsFormProps) => {
+  const [inputStock, setInputStock] = useState(0);
+  const [harvestedStock, setHarvestedStock] = useState(0);
+  const [notes, setNotes] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const newOperation: FarmOperation = {
+      id: Date.now(),
+      date: new Date().toISOString().split("T")[0], // auto-fill today's date
+      inputStock,
+      harvestedStock,
+      notes,
+    };
+
+    onSubmit(newOperation);
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white p-6 rounded-lg shadow-md space-y-4 max-w-md mx-auto"
+    >
+      <h2 className="text-lg font-semibold text-gray-800">Record Farm Operation</h2>
+
+      {/* Input Stock */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Input Stock</label>
+        <input
+          type="number"
+          value={inputStock}
+          onChange={(e) => setInputStock(Number(e.target.value))}
+          className="mt-1 block w-full border border-gray-300 rounded p-2 focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      {/* Harvested Stock */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Harvested Stock</label>
+        <input
+          type="number"
+          value={harvestedStock}
+          onChange={(e) => setHarvestedStock(Number(e.target.value))}
+          className="mt-1 block w-full border border-gray-300 rounded p-2 focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      {/* Notes */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Notes</label>
+        <textarea
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          className="mt-1 block w-full border border-gray-300 rounded p-2 focus:ring-2 focus:ring-blue-500"
+          rows={3}
+          placeholder="Optional remarks about this operation"
+        />
+      </div>
+
+      {/* Buttons */}
+      <div className="flex justify-end gap-3">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+        >
+          Save Operation
+        </button>
+      </div>
+    </form>
+  );
+};
